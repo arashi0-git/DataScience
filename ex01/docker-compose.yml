@@ -1,0 +1,14 @@
+services:
+    pgadmin:
+      image: dpage/pgadmin4
+      container_name: pgadmin-ex01
+      restart: always
+      env_file:
+        - .env
+      environment:
+        PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL}
+        PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD}
+      ports:
+        - "127.0.0.1:5050:80"
+      extra_hosts:
+        - "host.docker.internal:host-gateway"
